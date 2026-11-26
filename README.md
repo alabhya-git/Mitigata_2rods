@@ -4,6 +4,12 @@ Mitigata 0.3.0 is an evidence-first security assessment engine for explicitly au
 
 The repository includes the Python backend, bundled HTML/CSS/JavaScript dashboard, runtime check data, generic configuration templates, Docker deployment files and reusable tests. FastAPI serves the frontend; no Node.js build is needed. The demo and deterministic checks require no LLM key. Claude assistance, browser checks and external discovery tools are optional.
 
+## Engineering highlights
+
+- **Crash recovery.** Workers commit each observation and its follow-up tasks in one SQLite transaction. When a lease expires, another worker can reclaim the task. The store rejects writes from the previous lease holder.
+- **Model cost control.** Workers reserve funds from a shared budget before calling Claude and reconcile each reservation against reported token usage. A concurrency test submits 20 reservation requests from eight workers against a single budget.
+- **Live reporting.** FastAPI serves aggregate progress independently of the evidence archive. In a regression test with 10,000 synthetic port records, the dashboard snapshot stays under 20 KB.
+
 ## Quick start
 
 Use Python **3.12 or 3.13**. From the repository root on Windows:
